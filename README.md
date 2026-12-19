@@ -64,47 +64,6 @@ Clearview/
       MainWindow.Actions.cs
 ```
 
-## Build & run (Windows 10/11)
-
-### Prerequisites
-1. **Windows 10 or Windows 11**
-2. **.NET 8 SDK** (or newer SDK that can target .NET 8)
-   - Verify: `dotnet --version`
-3. **Microsoft Edge WebView2 Runtime** (Evergreen)
-   - https://developer.microsoft.com/microsoft-edge/webview2/
-
-### Build
-From the `Clearview` folder:
-
-```powershell
-dotnet restore
-dotnet build -c Release
-```
-
-### Run
-```powershell
-dotnet run --project .\src\Clearview.App\Clearview.App.csproj
-```
-
-Or launch the built executable:
-
-```text
-src\Clearview.App\bin\Release\net8.0-windows\Clearview.exe
-```
-
-### Publish (self-contained optional)
-Framework-dependent (smaller, requires .NET runtime installed):
-
-```powershell
-dotnet publish .\src\Clearview.App\Clearview.App.csproj -c Release -r win-x64 --self-contained false
-```
-
-Self-contained (larger, no .NET runtime required on target):
-
-```powershell
-dotnet publish .\src\Clearview.App\Clearview.App.csproj -c Release -r win-x64 --self-contained true
-```
-
 ## Usage notes
 
 ### Keyboard shortcuts
