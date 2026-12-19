@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "TWZTX4F0TKM=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Rolyx\\Documents\\Default Project\\RudyBrowser\\src\\Clearview.App\\Clearview.App.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Rolyx\\.nuget\\packages\\microsoft.web.webview2\\1.0.2903.40\\microsoft.web.webview2.1.0.2903.40.nupkg.sha512",
+    "C:\\Users\\Rolyx\\.nuget\\packages\\microsoft.win32.systemevents\\8.0.0\\microsoft.win32.systemevents.8.0.0.nupkg.sha512",
+    "C:\\Users\\Rolyx\\.nuget\\packages\\system.drawing.common\\8.0.10\\system.drawing.common.8.0.10.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>Clearview</AssemblyName>
+    <RootNamespace>Clearview</RootNamespace>
+    <ApplicationIcon>Assets\clearview.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Company>Clearview</Company>
+    <Product>Clearview</Product>
+    <Description>A productivity-focused, privacy-first desktop web browser for Windows.</Description>
+    <Copyright>Copyright © 2026 Clearview</Copyright>
+    <InformationalVersion>1.0.0</InformationalVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+    <PackageReference Include="System.Drawing.Common" Version="8.0.10" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\clearview.ico" />
+    <Content Include="Assets\newtab.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+</Project>

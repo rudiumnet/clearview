@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Tab - Clearview</title>
+  <style>
+    :root {
+      --bg: #14171c;
+      --bg2: #1c2028;
+      --bg3: #232833;
+      --text: #f2f4f8;
+      --muted: #a8b0bf;
+      --muted2: #7c8596;
+      --border: #333a47;
+      --accent: __ACCENT__;
+      --accent-soft: rgba(79, 142, 247, 0.14);
+      --shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    body.light {
+      --bg: #f5f6f8;
+      --bg2: #ffffff;
+      --bg3: #eef1f5;
+      --text: #1e2430;
+      --muted: #566074;
+      --muted2: #7a8496;
+      --border: #d7dce5;
+      --accent-soft: rgba(62, 123, 234, 0.10);
+      --shadow: 0 10px 24px rgba(20, 30, 50, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+    body {
+      font-family: "Segoe UI Variable Text", "Segoe UI", Arial, sans-serif;
+      background: radial-gradient(1200px 500px at 50% -10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%), var(--bg);
+      color: var(--text);
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 56px 28px 40px;
+    }
+    .brand {
+      text-align: center;
+      margin-top: 28px;
+      margin-bottom: 28px;
+    }
+    .logo {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 16px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 30%, #2a3140), var(--bg2));
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .logo span {
+      font-size: 34px;
+      font-weight: 700;
+      color: color-mix(in srgb, var(--accent) 80%, white);
+      letter-spacing: -1px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 34px;
+      font-weight: 650;
+      letter-spacing: -0.5px;
+    }
+    .brand p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .search-wrap {
+      margin: 28px auto 10px;
+      max-width: 700px;
+    }
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+    }
+    .search:focus-within {
+      border-color: color-mix(in srgb, var(--accent) 70%, var(--border));
+      outline: 2px solid color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+    .search-icon {
+      color: var(--muted2);
+      font-size: 16px;
+      width: 20px;
+      text-align: center;
+      user-select: none;
+    }
+    .search input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 15px;
+      padding: 8px 0;
+      min-width: 0;
+    }
+    .search input::placeholder { color: var(--muted2); }
+    .search button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .search button:hover { filter: brightness(1.06); }
+    .meta {
+      text-align: center;
+      color: var(--muted2);
+      font-size: 12px;
+      margin-top: 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 22px;
+      margin-top: 38px;
+    }
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: 1fr; }
+      .wrap { padding-top: 28px; }
+    }
+    .panel {
+      background: color-mix(in srgb, var(--bg2) 88%, transparent);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      backdrop-filter: blur(6px);
+    }
+    .panel h2 {
+      margin: 0 0 14px 0;
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel h2 .dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 10px;
+    }
+    .quick {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 12px;
+      background: var(--bg3);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .quick:hover {
+      border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+      background: color-mix(in srgb, var(--accent) 8%, var(--bg3));
+    }
+    .quick .icon {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+      flex: 0 0 auto;
+      text-transform: uppercase;
+    }
+    .quick .label {
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 320px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+    .link-item {
+      display: block;
+      padding: 10px 10px;
+      border-radius: 9px;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .link-item:hover {
+      background: var(--bg3);
+      border-color: var(--border);
+    }
+    .link-title {
+      color: var(--text);
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .link-url {
+      color: var(--muted2);
+      font-size: 11px;
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .link-meta {
+      color: var(--muted2);
+      font-size: 10px;
+      margin-top: 4px;
+    }
+    .empty {
+      color: var(--muted2);
+      font-size: 12px;
+      padding: 18px 4px;
+      line-height: 1.6;
+    }
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted2);
+      font-size: 11px;
+    }
+    .footer a { color: var(--muted); text-decoration: none; cursor: pointer; }
+    .footer a:hover { color: var(--accent); }
+  </style>
+</head>
+<body class="__THEME__">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo"><span>R</span></div>
+      <h1>Clearview</h1>
+      <p>Focused browsing. Private sessions. Nothing left behind.</p>
+    </div>
+
+    <div class="search-wrap">
+      <div class="search">
+        <div class="search-icon">&#9906;</div>
+        <input id="q" type="text" placeholder="Search the web or enter an address" autofocus />
+        <button id="go">Search</button>
+      </div>
+      <div class="meta">Search engine: <span id="engineName"></span> &middot; Session-only history</div>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <h2><span class="dot"></span>Quick access</h2>
+        <div id="quick" class="quick-grid"></div>
+        <div id="quickEmpty" class="empty" style="display:none;">No bookmarks yet. Bookmark a page to see it here for quick access.</div>
+      </div>
+
+      <div class="panel">
+        <h2><span class="dot"></span>Saved links (this session)</h2>
+        <div id="recent" class="links"></div>
+        <div id="recentEmpty" class="empty" style="display:none;">Links you add from the Link Collector will appear here for this session. You can export them before closing Clearview.</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      Clearview &middot; Productivity-first browsing &middot; <a id="openSettings">Settings</a>
+    </div>
+  </div>
+
+  <script>
+    const ENGINE = __ENGINE__;
+    const QUICK = __QUICK__;
+    const RECENT = __RECENT__;
+
+    document.getElementById('engineName').textContent = ENGINE || 'DuckDuckGo';
+
+    function post(msg) {
+      try { window.chrome.webview.postMessage(msg); } catch (e) { /* ignore */ }
+    }
+
+    function navigate(url) { post({ type: 'navigate', url }); }
+    function search(query) { post({ type: 'search', query }); }
+
+    function hostFromUrl(url) {
+      try { return new URL(url).hostname.replace(/^www\./,''); } catch { return url; }
+    }
+    function initial(title, url) {
+      const t = (title || hostFromUrl(url) || '?').trim();
+      return t ? t[0].toUpperCase() : '?';
+    }
+
+    const quickEl = document.getElementById('quick');
+    const quickEmpty = document.getElementById('quickEmpty');
+    if (!QUICK || QUICK.length === 0) {
+      quickEmpty.style.display = 'block';
+    } else {
+      QUICK.forEach(item => {
+        const a = document.createElement('a');
+        a.className = 'quick';
+        a.title = item.url || '';
+        a.addEventListener('click', (e) => { e.preventDefault(); navigate(item.url); });
+        a.innerHTML = `<div class="icon">${escapeHtml(initial(item.title, item.url))}</div><div class="label">${escapeHtml(item.title || item.url)}</div>`;
+        quickEl.appendChild(a);
+      });
+    }
+
+    const recentEl = document.getElementById('recent');
+    const recentEmpty = document.getElementById('recentEmpty');
+    if (!RECENT || RECENT.length === 0) {
+      recentEmpty.style.display = 'block';
+    } else {
+      RECENT.forEach(item => {
+        const a = document.createElement('a');
+        a.className = 'link-item';
+        a.title = item.url || '';
+        a.addEventListener('click', (e) => { e.preventDefault(); navigate(item.url); });
+        a.innerHTML = `
+          <div class="link-title">${escapeHtml(item.title || item.url)}</div>
+          <div class="link-url">${escapeHtml(item.url || '')}</div>
+          <div class="link-meta">Collected ${escapeHtml(item.time || '')}</div>`;
+        recentEl.appendChild(a);
+      });
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    const input = document.getElementById('q');
+    document.getElementById('go').addEventListener('click', () => submit());
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
+    function submit() {
+      const v = input.value.trim();
+      if (!v) return;
+      // Let the app resolve search vs URL
+      search(v);
+    }
+
+    document.getElementById('openSettings').addEventListener('click', (e) => {
+      e.preventDefault();
+      post({ type: 'open-settings' });
+    });
+  </script>
+</body>
+</html>

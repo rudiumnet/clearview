@@ -1,0 +1,214 @@
+<Window x:Class="Clearview.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Clearview"
+        Width="1280" Height="820" MinWidth="900" MinHeight="600"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        WindowStartupLocation="CenterScreen"
+        Icon="Assets/clearview.ico"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+    <Window.Resources>
+        <!-- small style for address bar icon -->
+        <Style x:Key="AddressIcon" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{StaticResource IconFont}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="10,0,6,0" />
+        </Style>
+    </Window.Resources>
+
+    <Grid x:Name="RootGrid">
+        <Grid.LayoutTransform>
+            <ScaleTransform ScaleX="{DynamicResource UiScale}" ScaleY="{DynamicResource UiScale}" />
+        </Grid.LayoutTransform>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" /> <!-- tab strip -->
+            <RowDefinition Height="Auto" /> <!-- nav bar -->
+            <RowDefinition Height="Auto" /> <!-- loading bar -->
+            <RowDefinition Height="*" />    <!-- content -->
+        </Grid.RowDefinitions>
+
+        <!-- TAB STRIP -->
+        <Border Grid.Row="0" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="8,8,8,0">
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0,0,6">
+                    <Button x:Name="MenuButton" Style="{StaticResource IconButton}" Content="{StaticResource IconMore}" ToolTip="Menu" Click="MenuButton_Click" />
+                </StackPanel>
+                <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" Content="{StaticResource IconAdd}" ToolTip="New tab (Ctrl+T)" Click="NewTab_Click" Margin="4,0,0,6" VerticalAlignment="Center" />
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" CanContentScroll="False">
+                    <ItemsControl x:Name="TabsItemsControl">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border x:Name="TabBorder" MinWidth="140" MaxWidth="240" Height="34" Margin="0,0,4,0" CornerRadius="8,8,0,0"
+                                        Background="{DynamicResource TabHoverBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1,1,1,0"
+                                        MouseLeftButtonDown="Tab_MouseLeftButtonDown" MouseDown="Tab_MouseDown" ToolTip="{Binding Title}">
+                                    <Grid Margin="10,0,6,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" x:Name="TabIcon" FontFamily="{StaticResource IconFont}" Text="{StaticResource IconGlobe}" FontSize="12"
+                                                   Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                        <TextBlock Grid.Column="1" Text="{Binding Title}" VerticalAlignment="Center" FontSize="12"
+                                                   Foreground="{DynamicResource TextSecondaryBrush}" />
+                                        <Button Grid.Column="2" Style="{StaticResource SmallIconButton}" Content="{StaticResource IconClose}"
+                                                ToolTip="Close tab" Click="CloseTab_Click" Tag="{Binding}" Margin="6,0,0,0" />
+                                    </Grid>
+                                </Border>
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                        <Setter TargetName="TabBorder" Property="Background" Value="{DynamicResource TabActiveBrush}" />
+                                        <Setter TargetName="TabBorder" Property="BorderBrush" Value="{DynamicResource BorderBrushColor}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsLoading}" Value="True">
+                                        <Setter TargetName="TabIcon" Property="Text" Value="{StaticResource IconReload}" />
+                                        <Setter TargetName="TabIcon" Property="Foreground" Value="{DynamicResource AccentBrush}" />
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <!-- NAV / ADDRESS BAR -->
+        <Border Grid.Row="1" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="8,6">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="BackButton" Style="{StaticResource IconButton}" Content="{StaticResource IconBack}" ToolTip="Back (Alt+Left)" Click="Back_Click" />
+                    <Button x:Name="ForwardButton" Style="{StaticResource IconButton}" Content="{StaticResource IconForward}" ToolTip="Forward (Alt+Right)" Click="Forward_Click" />
+                    <Button x:Name="ReloadButton" Style="{StaticResource IconButton}" Content="{StaticResource IconReload}" ToolTip="Reload (Ctrl+R)" Click="Reload_Click" />
+                    <Button x:Name="HomeButton" Style="{StaticResource IconButton}" Content="{StaticResource IconHome}" ToolTip="Home" Click="Home_Click" />
+                </StackPanel>
+
+                <!-- Address bar -->
+                <Border Grid.Column="1" Margin="8,0" Background="{DynamicResource InputBackgroundBrush}" BorderBrush="{DynamicResource BorderBrushColor}" BorderThickness="1" CornerRadius="8" Height="36">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="SecurityIcon" Grid.Column="0" Style="{StaticResource AddressIcon}" Text="{StaticResource IconGlobe}" Foreground="{DynamicResource TextSecondaryBrush}" ToolTip="Page security" />
+                        <TextBox x:Name="AddressBox" Grid.Column="1" Style="{StaticResource AddressTextBox}" VerticalAlignment="Center"
+                                 KeyDown="AddressBox_KeyDown" GotKeyboardFocus="AddressBox_GotKeyboardFocus" LostKeyboardFocus="AddressBox_LostKeyboardFocus"
+                                 Text="clearview://newtab" />
+                        <Button x:Name="BookmarkStarButton" Grid.Column="2" Style="{StaticResource SmallIconButton}" Content="{StaticResource IconBookmark}"
+                                ToolTip="Bookmark this page" Margin="4,0,6,0" Click="BookmarkStar_Click" />
+                    </Grid>
+                </Border>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <ToggleButton x:Name="LinksPanelToggle" Style="{StaticResource ToggleIconButton}" Content="{StaticResource IconLink}" ToolTip="Link Collector (Ctrl+Shift+L)" Checked="LinksPanelToggle_Changed" Unchecked="LinksPanelToggle_Changed" />
+                    <Button x:Name="BookmarksButton" Style="{StaticResource IconButton}" Content="{StaticResource IconBookmarkFilled}" ToolTip="Bookmarks" Click="BookmarksButton_Click" />
+                    <Button x:Name="SettingsButton" Style="{StaticResource IconButton}" Content="{StaticResource IconSettings}" ToolTip="Settings" Click="Settings_Click" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- LOADING BAR -->
+        <ProgressBar x:Name="LoadingBar" Grid.Row="2" Height="2" Minimum="0" Maximum="1" Value="0"
+                     BorderThickness="0" Background="Transparent" Foreground="{DynamicResource AccentBrush}" Visibility="Collapsed" />
+
+        <!-- CONTENT -->
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Browser surfaces -->
+            <Grid x:Name="BrowserHost" Grid.Column="0" Background="{DynamicResource WindowBackgroundBrush}">
+                <!-- WebView2 controls are added here dynamically per tab -->
+            </Grid>
+
+            <!-- Link Collector Panel -->
+            <Border x:Name="LinkCollectorPanel" Grid.Column="1" Width="340" Background="{DynamicResource SurfaceBrush}"
+                    BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1,0,0,0" Visibility="Collapsed">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <DockPanel Grid.Row="0" Margin="14,12,10,8">
+                        <Button DockPanel.Dock="Right" Style="{StaticResource SmallIconButton}" Content="{StaticResource IconClose}" Click="CloseLinksPanel_Click" ToolTip="Close panel" />
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock FontFamily="{StaticResource IconFont}" Text="{StaticResource IconLink}" Foreground="{DynamicResource AccentBrush}" FontSize="15" VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <TextBlock Text="Link Collector" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </DockPanel>
+
+                    <TextBlock Grid.Row="1" Margin="14,0,14,10" Text="Save links you want to keep for this session. Use Add to save the current site, or paste a URL. The list is cleared when you close Clearview unless you export it."
+                               TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" />
+
+                    <Grid Grid.Row="2">
+                        <ListBox x:Name="LinksListBox" Margin="8,0" Background="Transparent" BorderThickness="0"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="2,4">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Cursor="Hand" MouseLeftButtonDown="CollectedLink_Click" Tag="{Binding}">
+                                            <TextBlock Text="{Binding Title}" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding Url}" FontSize="10" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
+                                            <TextBlock Text="{Binding CollectedAt, StringFormat='{}{0:HH:mm:ss}'}" FontSize="10" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,0" />
+                                        </StackPanel>
+                                        <Button Grid.Column="1" Style="{StaticResource SmallIconButton}" Content="{StaticResource IconClose}" VerticalAlignment="Top"
+                                                Tag="{Binding}" Click="RemoveCollectedLink_Click" ToolTip="Remove" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <TextBlock x:Name="LinksEmptyHint" Text="No links collected yet." Foreground="{DynamicResource TextMutedBrush}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,30,0,0" FontSize="12" />
+                    </Grid>
+
+                    <Border Grid.Row="3" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="12" >
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,8">
+                                <Button DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Content="Add current site" Padding="10,6" Click="AddManualLink_Click" Margin="8,0,0,0" />
+                                <TextBox x:Name="ManualLinkBox" Style="{StaticResource FormTextBox}" Padding="8,6" ToolTip="Optional: paste a URL to add instead of the current site" />
+                            </DockPanel>
+                            <WrapPanel HorizontalAlignment="Left">
+                                <Button Style="{StaticResource SecondaryButton}" Content="Copy" Padding="10,6" Margin="0,0,6,6" Click="CopyLinks_Click" />
+                                <Button Style="{StaticResource SecondaryButton}" Content="Export TXT" Padding="10,6" Margin="0,0,6,6" Click="ExportTxt_Click" />
+                                <Button Style="{StaticResource SecondaryButton}" Content="Export CSV" Padding="10,6" Margin="0,0,6,6" Click="ExportCsv_Click" />
+                                <Button Style="{StaticResource SecondaryButton}" Content="Clear" Padding="10,6" Margin="0,0,0,6" Click="ClearLinks_Click" />
+                            </WrapPanel>
+                            <TextBlock x:Name="LinksStatusText" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,0" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Fullscreen hint overlay -->
+        <Border x:Name="FullscreenHint" Grid.RowSpan="4" Background="#CC1A1D24" CornerRadius="8" Padding="16,10"
+                HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,20,0,0" Visibility="Collapsed" IsHitTestVisible="False">
+            <TextBlock Text="Press F11 to exit fullscreen" Foreground="White" FontSize="13" />
+        </Border>
+    </Grid>
+</Window>
